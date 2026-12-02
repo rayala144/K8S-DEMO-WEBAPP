@@ -1,0 +1,2 @@
+# Keep local Kubernetes credentials out of version control.
+mongo-secret.yaml

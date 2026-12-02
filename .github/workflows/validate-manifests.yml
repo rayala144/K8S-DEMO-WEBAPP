@@ -1,0 +1,25 @@
+name: Validate Kubernetes manifests
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate manifest schemas
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/work" \
+            ghcr.io/yannh/kubeconform:v0.6.7 \
+            -strict -summary \
+            /work/mongo-config.yaml \
+            /work/mongo.yaml \
+            /work/webapp.yaml
